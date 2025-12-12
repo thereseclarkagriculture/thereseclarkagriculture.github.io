@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therese Clark Agriculture, LLC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --color-primary: #1A3C34;
+            --color-secondary: #FDFBF7;
+            --color-accent: #E08E45;
+            --color-text: #2D2D2D;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(26, 60, 52, 0.7), rgba(26, 60, 52, 0.5)), url('https://images.unsplash.com/photo-1625246333195-58197bd47d72?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #c77d3a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(224, 142, 69, 0.3);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(26, 60, 52, 0.1);
+        }
+
+        .modal-overlay {
+            background-color: rgba(26, 60, 52, 0.8);
+            backdrop-filter: blur(4px);
+        }
+
+        .image-rounded-custom {
+            border-radius: 20px 0 20px 0;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            ring: 2px var(--color-accent);
+        }
+    </style>
+</head>
+<body class="smooth-scroll antialiased">
+
+    <nav class="fixed w-full z-50 bg-[#1A3C34] text-[#FDFBF7] shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <i data-lucide="sprout" class="h-8 w-8 text-[#E08E45] mr-2"></i>
+                    <span class="font-bold text-xl tracking-wider">THERESE CLARK AGRICULTURE</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="nav-link hover:text-[#E08E45] px-3 py-2 rounded-md text-sm font-medium transition-colors">Who We Are</a>
+                        <a href="#services" class="nav-link hover:text-[#E08E45] px-3 py-2 rounded-md text-sm font-medium transition-colors">Our Services</a>
+                        <a href="#why-us" class="nav-link hover:text-[#E08E45] px-3 py-2 rounded-md text-sm font-medium transition-colors">Why Choose Us</a>
+                        <a href="#process" class="nav-link hover:text-[#E08E45] px-3 py-2 rounded-md text-sm font-medium transition-colors">Process</a>
+                        <button onclick="openModal()" class="bg-[#E08E45] text-white px-5 py-2 rounded-full hover:bg-[#c77d3a] transition-all transform hover:scale-105 text-sm font-bold shadow-md">
+                            Get in Touch
+                        </button>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-200 hover:text-white hover:bg-gray-700 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-screen hero-bg flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl mx-auto fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-bold text-[#FDFBF7] mb-6 leading-tight">
+                Cultivating Sustainable Harvests
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light max-w-2xl mx-auto">
+                Advanced crop farming solutions merging traditional integrity with modern agricultural science for optimal yield and land preservation.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openModal()" class="btn-primary px-8 py-4 rounded-full text-lg font-semibold shadow-xl">
+                    Partner With Us
+                </button>
+                <a href="#about" class="bg-transparent border-2 border-[#FDFBF7] text-[#FDFBF7] px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#FDFBF7] hover:text-[#1A3C34] transition-all duration-300">
+                    Explore Our Mission
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white">
+            <i data-lucide="chevron-down" class="h-10 w-10"></i>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 bg-[#FDFBF7]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-[#E08E45] rounded-tl-3xl opacity-20"></div>
+                    <img src="main1.jpg" alt="Agronomist checking crops" class="relative z-10 w-full h-[500px] object-cover image-rounded-custom shadow-2xl">
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-[#1A3C34] rounded-br-3xl opacity-20"></div>
+                </div>
+                <div>
+                    <span class="text-[#E08E45] font-bold tracking-widest uppercase text-sm">About The Organization</span>
+                    <h2 class="text-4xl font-bold text-[#1A3C34] mt-2 mb-6">Stewardship of the Land, Excellence in Yield</h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed text-lg">
+                        <p>
+                            Therese Clark Agriculture, LLC stands at the forefront of the specialized crop farming industry, dedicated to implementing agricultural practices that honor the environment while maximizing productivity.
+                        </p>
+                        <p>
+                            Located in the heart of Alamo, California, our operations are driven by a deep understanding of local microclimates and soil compositions, allowing us to cultivate high-quality crops that meet rigorous market standards.
+                        </p>
+                        <p>
+                            We believe that true agricultural success is measured not just by the harvest of today, but by the health of the land for tomorrow.
+                        </p>
+                        <p>
+                            Our team of seasoned agronomists and field specialists utilizes data-driven insights to manage crop lifecycles, ensuring resource efficiency and waste reduction.
+                        </p>
+                        <p>
+                            By diversifying our planting strategies and employing regenerative techniques, we maintain robust soil health and biological diversity across all our acreage.
+                        </p>
+                        <p>
+                            We are more than just growers; we are partners in the sustainable food supply chain, committed to transparency and quality in every yield we produce.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-gray-200 flex items-center">
+                        <div class="flex -space-x-2 mr-4">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Team member">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Team member">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Team member">
+                        </div>
+                        <span class="text-sm font-medium text-gray-500">Trusted by regional distributors</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-[#1A3C34] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-[#E08E45] font-bold tracking-widest uppercase text-sm">Our Expertise</span>
+                <h2 class="text-4xl font-bold mt-2">Comprehensive Agricultural Solutions</h2>
+                <div class="w-24 h-1 bg-[#E08E45] mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-[#244f44] p-8 rounded-xl card-hover border border-[#2f6154]">
+                    <div class="w-14 h-14 bg-[#E08E45] rounded-full flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="wheat" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Specialty Crop Management</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        We oversee the entire lifecycle of niche and specialty crops, from seed selection to final harvest. Our precision farming techniques ensure that specific growth requirements are met, resulting in premium quality produce that commands top market value.
+                    </p>
+                </div>
+
+                <div class="bg-[#244f44] p-8 rounded-xl card-hover border border-[#2f6154]">
+                    <div class="w-14 h-14 bg-[#E08E45] rounded-full flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="droplets" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Soil Regeneration Systems</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Our approach focuses on restoring and maintaining soil vitality through cover cropping, minimal tillage, and organic amendment integration. By enhancing the soil microbiome, we create a resilient foundation for consistent, long-term agricultural productivity without stripping the land.
+                    </p>
+                </div>
+
+                <div class="bg-[#244f44] p-8 rounded-xl card-hover border border-[#2f6154]">
+                    <div class="w-14 h-14 bg-[#E08E45] rounded-full flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="truck" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Harvest & Distribution Logistics</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Efficiency doesn't stop in the field; we manage a seamless harvest coordination process that minimizes post-harvest loss. Our network connects directly with regional processing facilities and distributors to ensure freshness and reduce the carbon footprint of transportation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="py-24 bg-[#FDFBF7]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-[#E08E45] font-bold tracking-widest uppercase text-sm">Why Choose Us</span>
+                    <h2 class="text-4xl font-bold text-[#1A3C34] mt-2 mb-8">Distinct Advantages in Modern Farming</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex group">
+                            <div class="flex-shrink-0 mr-6">
+                                <div class="w-12 h-12 rounded-full bg-[#E8F3F0] flex items-center justify-center group-hover:bg-[#1A3C34] transition-colors duration-300">
+                                    <i data-lucide="leaf" class="w-6 h-6 text-[#1A3C34] group-hover:text-white transition-colors duration-300"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-[#1A3C34] mb-2">Eco-Centric Methodology</h4>
+                                <p class="text-gray-600">
+                                    Our farming protocols are designed to exceed standard environmental regulations. We prioritize biodiversity and water conservation, ensuring that our operations positively contribute to the local ecosystem rather than depleting it.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex group">
+                            <div class="flex-shrink-0 mr-6">
+                                <div class="w-12 h-12 rounded-full bg-[#E8F3F0] flex items-center justify-center group-hover:bg-[#1A3C34] transition-colors duration-300">
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-[#1A3C34] group-hover:text-white transition-colors duration-300"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-[#1A3C34] mb-2">High-Yield Optimization</h4>
+                                <p class="text-gray-600">
+                                    Through the use of cutting-edge agrotech monitoring and rigorous data analysis, we maximize yield per acre. Our proactive disease and pest management strategies significantly reduce crop loss risks.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex group">
+                            <div class="flex-shrink-0 mr-6">
+                                <div class="w-12 h-12 rounded-full bg-[#E8F3F0] flex items-center justify-center group-hover:bg-[#1A3C34] transition-colors duration-300">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-[#1A3C34] group-hover:text-white transition-colors duration-300"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-[#1A3C34] mb-2">Transparent Compliance</h4>
+                                <p class="text-gray-600">
+                                    We maintain impeccable records and full transparency regarding our growing practices. Partners and consumers can trust the safety, origin, and ethical standards behind every crop we produce.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-full min-h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=2071&auto=format&fit=crop" alt="Greenhouse farming" class="w-full h-full object-cover rounded-2xl shadow-xl">
+                    <div class="absolute bottom-8 left-8 bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg max-w-xs">
+                        <div class="flex items-center mb-2">
+                            <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-current"></i>
+                        </div>
+                        <p class="text-[#1A3C34] font-bold text-lg">"Excellence in every harvest."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-24 bg-[#E8F3F0]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-[#E08E45] font-bold tracking-widest uppercase text-sm">How We Work</span>
+                <h2 class="text-4xl font-bold text-[#1A3C34] mt-2">Operational Workflow</h2>
+            </div>
+
+            <div class="relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-300 transform -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-[#1A3C34] rounded-full text-white flex items-center justify-center mx-auto mb-6 text-2xl font-bold border-4 border-[#E8F3F0]">1</div>
+                        <h3 class="text-xl font-bold text-[#1A3C34] mb-3">Assessment & Planning</h3>
+                        <p class="text-gray-600 text-sm">
+                            We begin with a comprehensive analysis of the land topography and soil composition to design a tailored planting schedule that aligns with market demands and seasonal capabilities.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-[#1A3C34] rounded-full text-white flex items-center justify-center mx-auto mb-6 text-2xl font-bold border-4 border-[#E8F3F0]">2</div>
+                        <h3 class="text-xl font-bold text-[#1A3C34] mb-3">Cultivation & Monitoring</h3>
+                        <p class="text-gray-600 text-sm">
+                            Throughout the growing season, our specialists employ precision agriculture tools to monitor crop health, manage irrigation efficiently, and apply organic interventions only when necessary.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-[#1A3C34] rounded-full text-white flex items-center justify-center mx-auto mb-6 text-2xl font-bold border-4 border-[#E8F3F0]">3</div>
+                        <h3 class="text-xl font-bold text-[#1A3C34] mb-3">Harvest & Delivery</h3>
+                        <p class="text-gray-600 text-sm">
+                            Crops are harvested at peak maturity using specialized equipment to prevent damage. They are immediately graded, packed, and dispatched to our partners to ensure maximum freshness.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A3C34] relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
+            </svg>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready to enhance your agricultural supply?</h2>
+            <p class="text-gray-300 text-lg mb-10">
+                Connect with Therese Clark Agriculture today. Let's discuss how our farming expertise can meet your organization's specific needs.
+            </p>
+            <button onclick="openModal()" class="bg-[#E08E45] text-white px-10 py-4 rounded-full text-xl font-bold hover:bg-[#c77d3a] transition-all shadow-xl transform hover:scale-105">
+                Start a Conversation
+            </button>
+        </div>
+    </section>
+
+    <footer class="bg-[#112722] text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start mb-4">
+                    <i data-lucide="sprout" class="h-6 w-6 text-[#E08E45] mr-2"></i>
+                    <span class="text-white font-bold text-lg">THERESE CLARK AGRICULTURE, LLC</span>
+                </div>
+                <p class="text-sm">&copy; 2024 All rights reserved.</p>
+            </div>
+            
+            <div class="text-center md:text-right space-y-2">
+                <div class="flex items-center justify-center md:justify-end gap-2 group hover:text-white transition-colors">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-[#E08E45]"></i>
+                    <span>131 Post Rd, Alamo, CA 94507</span>
+                </div>
+                <div class="flex items-center justify-center md:justify-end gap-2 group hover:text-white transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4 text-[#E08E45]"></i>
+                    <a href="mailto:main@thereseclarkagriculture.info">main@thereseclarkagriculture.info</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="contactModal" class="fixed inset-0 z-[100] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 modal-overlay transition-opacity" aria-hidden="true" onclick="closeModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-2xl leading-6 font-bold text-[#1A3C34] mb-2" id="modal-title">
+                                Get In Touch
+                            </h3>
+                            <p class="text-sm text-gray-500 mb-6">
+                                Fill out the form below and our team will get back to you shortly regarding your inquiry.
+                            </p>
+                            
+                            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                                <div class="mb-4">
+                                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                                    <input type="text" id="name" required class="shadow-sm appearance-none border rounded w-full py-3 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-gray-50">
+                                </div>
+                                <div class="mb-4">
+                                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                                    <input type="email" id="email" required class="shadow-sm appearance-none border rounded w-full py-3 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-gray-50">
+                                </div>
+                                <div class="mb-6">
+                                    <label for="message" class="block text-gray-700 text-sm font-bold mb-2">How can we help?</label>
+                                    <textarea id="message" required rows="4" class="shadow-sm appearance-none border rounded w-full py-3 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-gray-50"></textarea>
+                                </div>
+                                <div class="flex justify-end gap-3">
+                                    <button type="button" onclick="closeModal()" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">Cancel</button>
+                                    <button type="submit" class="bg-[#E08E45] text-white px-6 py-2 rounded-lg hover:bg-[#c77d3a] transition-colors font-bold shadow-md">Send Message</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="fixed inset-0 z-[110] hidden overflow-y-auto">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 modal-overlay transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-sm w-full p-6 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                    <i data-lucide="check" class="h-6 w-6 text-green-600"></i>
+                </div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Message Sent!</h3>
+                <div class="mt-2">
+                    <p class="text-sm text-gray-500">
+                        Thank you for contacting Therese Clark Agriculture. We have received your message and will respond to the email provided.
+                    </p>
+                </div>
+                <div class="mt-5">
+                    <button type="button" onclick="closeSuccessModal()" class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#1A3C34] text-base font-medium text-white hover:bg-[#112722] focus:outline-none sm:text-sm">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function openModal() {
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            closeModal();
+            
+            document.getElementById('successModal').classList.remove('hidden');
+            
+            document.getElementById('contactForm').reset();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+                closeSuccessModal();
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-xl');
+                navbar.classList.add('bg-opacity-95');
+            } else {
+                navbar.classList.remove('shadow-xl');
+                navbar.classList.remove('bg-opacity-95');
+            }
+        });
+    </script>
+</body>
+</html>
